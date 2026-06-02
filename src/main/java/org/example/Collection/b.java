@@ -20,7 +20,7 @@ public class b implements a {
     * @author ZhouJie
     * @since 2026/2/11 11:45
     */
-    public void  add(){
+    public void  add(int dfks){
         System.out.println("add");
     }
 }
