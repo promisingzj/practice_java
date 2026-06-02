@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="org.example.CouponOverCollar.CouponMapper">
+    <!-- 查询优惠券 -->
+    <select id="selectById" resultType="org.example.CouponOverCollar.Coupon">
+        SELECT id, coupon_name AS couponName, total, received
+        FROM coupon
+        WHERE id = #{id}
+    </select>
+
+    <!-- 乐观锁更新已领取数量（核心SQL） -->
+    <update id="incrementReceived">
+        UPDATE coupon
+        SET received = received + 1
+        WHERE id = #{couponId}
+        AND received = #{currentReceived}  <!-- 校验是否被其他线程修改（乐观锁核心）会导致很多用户枪卷失败 -->
+        AND received &lt;  #{total}            <!-- 校验是否未超发（业务逻辑） -->
+    </update>
+</mapper>
