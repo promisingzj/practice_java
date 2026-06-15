@@ -13,8 +13,6 @@ public class StudentUserController {
         while (i<0){
            i++ ;
         }
-        return "hello student user你是谁gemini但是看见还是觉得和";
+        return "hello student user你是谁gemini但是看见还是觉得你就他们诗歌失败东西我草泥马";
     }
-
-
 }

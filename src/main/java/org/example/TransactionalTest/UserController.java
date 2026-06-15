@@ -4,6 +4,8 @@ package org.example.TransactionalTest;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
+
 @RestController
 @RequestMapping("/users")
 public class UserController {
@@ -44,5 +46,10 @@ public class UserController {
     @GetMapping("/{id}")
     public User getUser(@PathVariable Long id) {
         return userService.findUserById(id);
+    }
+
+    @GetMapping
+    public List<User> getUserList() {
+        return userService.findAllUsers();
     }
 }    

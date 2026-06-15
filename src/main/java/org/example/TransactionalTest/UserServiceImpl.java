@@ -7,6 +7,8 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.List;
+
 /**
  * 传播行为	是否创建新事务	对外部事务的依赖	异常影响范围	典型场景
  * REQUIRED	否（若存在）	完全依赖	整个事务链回滚	常规业务操作
@@ -63,5 +65,10 @@ public class UserServiceImpl implements UserService {
     @Override
     public User findUserById(Long id) {
         return userRepository.findById(id).orElse(null);
+    }
+
+    @Override
+    public List<User> findAllUsers() {
+        return userRepository.findAll();
     }
 }       
